@@ -1,0 +1,84 @@
+
+nav {
+    background-color: rgb(38, 44, 10);
+    padding: 10px 20px;
+
+    display: flex;              /* 🔥 QUAN TRỌNG */
+    align-items: center;        /* canh giữa theo chiều dọc */
+}
+
+nav > a {
+    display: inline-block; /* 🔥 bắt buộc */
+    color: white;
+    margin: 0 15px;
+    padding: 8px 14px;     /* thêm padding cho đẹp */
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav > a:hover {
+    transform: scale(1.05);   /* 👌 vừa mắt */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+nav > .search-box {
+    margin-left: auto;          /* 🔥 ĐẨY QUA PHẢI */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.top {
+    background-color: rgb(38, 44, 10);
+    padding: 10px;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    height: 120px;
+}
+
+/* .top a {
+    text-align: left;
+    font-family : Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(69, 97, 150);
+} */
+/* .top input {
+    margin-right: auto;
+    padding: 2px;
+    font-size: 16px;
+    border: 1px solid #ccc; 
+} */
+.top {
+    background-image: url("/assets/image/image\ copy.png");
+    background-size: cover;        /* phủ kín */
+    background-position: center;   /* canh giữa */
+    background-repeat: no-repeat;
+
+    padding: 15px 0;
+}
+
+body{
+    font-family: Arial ,sans-serif;
+}
+/* FOOTER */
+.footer-container {
+    background-color: rgb(38, 44, 10);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container a {
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-container a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}

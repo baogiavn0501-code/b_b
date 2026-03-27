@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm</title>
+
+  <!-- LOGO / FAVICON -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../logo/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../logo/favicon-16x16.png">
+  <link rel="manifest" href="../logo/site.webmanifest">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/product-detail.css">
+  <link rel="stylesheet" href="../css/cart.css">
+
+  <!--
+    ✅ THÊM DÒNG NÀY: import cart.css để có style modal giỏ hàng
+    Đặt file cart.css vào thư mục css/ cùng chỗ với product-detail.css
+  -->
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="top"></div>
+
+    <nav>
+      <a href="../html/home.html">TRANG CHỦ</a>
+      <a href="#">PHỤ KIỆN</a>
+      <a href="#">CÁ CẢNH</a>
+      <a href="#">CÂY THỦY SINH</a>
+      <a href="#">KIẾN THỨC</a>
+
+      <!--
+        ✅ SỬA: Thêm id="nav-cart" để cart.js tự động gắn sự kiện mở modal
+        Thêm <span class="cart-badge"> để hiện số lượng
+      -->
+      <a href="#" id="nav-cart">
+        GIỎ HÀNG
+        <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+      </a>
+
+      <div class="search-box">
+        <input type="search" placeholder="Tìm kiếm ...">
+        <button>🔎</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="product-detail">
+
+      <!-- LEFT: ảnh sản phẩm -->
+      <div class="product-left">
+        <div class="product-card">
+          <img id="product-image" src="" alt="Ảnh sản phẩm">
+        </div>
+        <div class="thumbnail-list" id="thumbnailList"></div>
+      </div>
+
+      <!-- RIGHT: thông tin sản phẩm -->
+      <div class="product-info">
+        <h1 id="product-name">Đang tải...</h1>
+
+        <p class="meta">ID: <b id="product-id"></b></p>
+        <p class="meta">Loại: <b id="product-category"></b></p>
+
+        <p id="product-price"></p>
+
+        <div class="action-buttons">
+          <a class="btn" href="https://www.facebook.com/luu.huy.lam.2024/about" target="_blank">
+            LIÊN HỆ FACEBOOK
+          </a>
+
+          <!-- ✅ Nút THÊM VÀO GIỎ - được xử lý bởi cart.js -->
+          <button class="btn" id="add-to-cart">THÊM VÀO GIỎ</button>
+
+          <!-- ✅ Nút MUA NGAY - thêm vào giỏ rồi mở modal luôn -->
+          <button class="btn" id="buy-now">MUA NGAY</button>
+        </div>
+
+        <div class="product-description">
+          <h2>Mô tả sản phẩm</h2>
+          <p id="product-desc">Đang cập nhật...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>© 2026 AQUAMEN. All rights reserved.</p>
+      <a href="../html/contact.html">CONTACT</a>
+      <a href="../html/about-us.html">ABOUT US</a>
+      <a href="../html/wiki.html">WIKI</a>
+    </div>
+  </footer>
+
+  <!--
+    THỨ TỰ LOAD SCRIPT RẤT QUAN TRỌNG:
+    1. app.js (chứa PRODUCTS_DB)
+    2. cart.js (logic giỏ hàng - dùng PRODUCTS_DB)
+    3. Script inline (dùng cả hai)
+  -->
+  <script src="../script/app.js"></script>
+  <script src="../script/cart.js"></script>
+
+  <script>
+    // =============================================
+    // Lấy sản phẩm từ URL và render ra trang
+    // =============================================
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get("id"));
+    const product = PRODUCTS_DB.find(p => p.id === productId);
+
+    if (!product) {
+      document.querySelector("main").innerHTML =
+        "<h2 style='text-align:center;padding:60px'>Không tìm thấy sản phẩm</h2>";
+    } else {
+      document.getElementById("product-image").src = product.image;
+      document.getElementById("product-name").textContent = product.name;
+      document.getElementById("product-price").textContent = product.price + ".000 đ";
+      document.getElementById("product-id").textContent = product.id;
+      document.getElementById("product-category").textContent = product.category;
+      document.getElementById("product-desc").textContent =
+        product.description || "Đang cập nhật mô tả...";
+    }
+
+    // =============================================
+    // Gắn sự kiện nút THÊM VÀO GIỎ
+    // Gọi addToCart() từ cart.js
+    // =============================================
+    document.getElementById("add-to-cart").addEventListener("click", () => {
+      if (!product) return;
+      addToCart(product);
+    });
+
+    // =============================================
+    // Gắn sự kiện nút MUA NGAY
+    // Thêm vào giỏ rồi mở modal luôn
+    // =============================================
+    document.getElementById("buy-now").addEventListener("click", () => {
+      if (!product) return;
+      addToCart(product);
+      openCartModal();
+    });
+  </script>
+
+  <!-- Chatbase (giữ nguyên của cậu) -->
+  <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="7pl7aq5XApEt4FTB-0wQu";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+  </script>
+
+</body>
+</html>

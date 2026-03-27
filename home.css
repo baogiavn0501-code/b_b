@@ -1,0 +1,408 @@
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    margin-left: 20px;
+    padding: 10px;
+    height: 40px;
+    width: 300px;
+}
+
+.search-box button {
+    height: 40px;
+    width: 40px;
+    background-color: rgb(20, 46, 6);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+/* .video-container {
+    position: initial;
+    width: 100%;
+    height: 100vh;
+}
+
+.video-container iframe {
+    position: relative;
+    width: 50%;
+    height: 50%;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+} */
+
+nav {
+    background-color: rgb(38, 44, 10);
+    padding: 10px 20px;
+
+    display: flex;              /* 🔥 QUAN TRỌNG */
+    align-items: center;        /* canh giữa theo chiều dọc */
+}
+
+nav > a {
+    display: inline-block; /* 🔥 bắt buộc */
+    color: white;
+    margin: 0 15px;
+    padding: 8px 14px;     /* thêm padding cho đẹp */
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav > a:hover {
+    transform: scale(1.05);   /* 👌 vừa mắt */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+nav > .search-box {
+    margin-left: auto;          /* 🔥 ĐẨY QUA PHẢI */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.top {
+    background-color: rgb(38, 44, 10);
+    padding: 10px;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    height: 120px;
+}
+
+/* .top a {
+    text-align: left;
+    font-family : Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(69, 97, 150);
+} */
+/* .top input {
+    margin-right: auto;
+    padding: 2px;
+    font-size: 16px;
+    border: 1px solid #ccc; 
+} */
+.top {
+    background-image: url("/assets/image/image\ copy.png");
+    background-size: cover;        /* phủ kín */
+    background-position: center;   /* canh giữa */
+    background-repeat: no-repeat;
+
+    padding: 15px 0;
+}
+
+
+/* BODY */
+/* PRODUCTS */
+.products,
+#product-list,
+#fish-product-list,
+#accessory-product-list,
+#hot-product-list,
+#crab-product-list,
+#food-product-list,
+#search-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+    width: 220px;
+    height: auto;
+    background: white;
+    border: rgb(38, 44, 10) 1px solid;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    align-items: center;
+}
+
+.card img {
+    width: 100%;
+    height: 240px;          /* khóa chiều cao */
+    object-fit: cover;     /* cắt ảnh cho vừa khung */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+    
+}
+
+.card h3 {
+    font-family: Arial, sans-serif;
+    color: rgb(34, 75, 29);
+    padding: 0 10px;
+}
+
+.card p {
+    font-family: Arial, sans-serif;
+    color: #2d9c2d;
+    padding: 0 10px 10px 10px;
+}
+/* .card button {
+    background-color: rgb(69, 97, 150);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s ease;
+    
+} */
+.card a{
+    text-decoration: none;
+}
+
+.category {
+    font-family: Arial, sans-serif;
+    color: rgb(38, 44, 10);
+}
+
+.category-select {
+    margin-left: 20px;
+    padding: 10px;
+    height: 40px;
+    width: 200px;
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: rgb(38, 44, 10);
+    padding: 10px;
+    width: fit-content;
+    font-family: Arial, sans-serif;
+    gap: 10px;
+    
+}
+.filter label {
+    color: white;
+}
+.filter select {
+    height: 40px;
+    width: 150px;
+    padding: 10px;
+    border: none;
+}
+.filter select.card:hover {
+    cursor: pointer;
+    background-color: #c4c4c4;
+    
+}
+.filter select.item:hover {
+    cursor: pointer;
+    background-color: #c4c4c4;
+}
+.filter select option {
+    font-family: Arial, sans-serif;
+}
+
+/* PRODUCT */
+.products {
+    display: flex;
+    margin-top: 20px;
+    box-shadow: #c4c4c4;
+}
+
+/* CHATBOX */
+.chatbox {
+  width: 350px;
+  position: fixed;
+  bottom: 75px;
+  right: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,.3);
+  font-family: Arial , sans-serif;
+  background: #fff;
+}
+
+.chat-header {
+  background: rgb(38, 44, 10);
+  color: white;
+  padding: 10px;
+  font-weight: normal;
+}
+
+.chat-body {
+  height: 300px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f0f9ff;
+}
+
+.chat-body .bot {
+  background: #e0f2fe;
+  padding: 8px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.chat-body .user {
+  background: rgb(38, 44, 10);
+  color: white;
+  padding: 8px;
+  border-radius: 5px;
+  text-align: right;
+  margin-bottom: 5px;
+  width: fit-content;
+}
+
+.chat-input {
+  display: flex;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+}
+
+.chat-input button {
+  background: rgb(38, 44, 10);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+#close-btn {
+  float: right;
+  cursor: pointer;
+
+}
+
+#open-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgb(38, 44, 10);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,.3);
+  height: 50px;
+}
+.more {
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    color: rgb(255, 255, 255);
+    background-color: rgb(51, 54, 35);
+    padding: 10px 15px;
+    border-radius: 6px;
+    position: relative;
+    display: flex;
+    float: right;
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    nav > a {
+        text-align: center;
+        padding: 12px;
+    }
+
+    nav > .search-box {
+        margin-left: 0;
+        justify-content: center;
+    }
+
+    .search-box input {
+        max-width: 100%;
+    }
+
+    .top {
+        flex-direction: column;
+        height: auto;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .banner-track {
+        flex-direction: column;
+    }
+}
+
+
+.footer-container {
+    background-color: rgb(38, 44, 10);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container a {
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-container a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+/* giữ nguyên list */
+
+.products-list {
+    width: 100%;
+    display: flex;
+    flex-direction: row;  
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;       
+    background-color: rgb(73, 83, 25);
+}
+.item {
+    flex: 1;
+    display: inline-flex;      
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    background: rgb(73, 83, 25);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+.banner-track {
+    display: flex;         
+    gap: 20px;
+    transition: transform 0.5s ease; 
+}
+
+.hot-slider #hot {
+    margin-bottom: 25px;
+    color: rgb(255, 69, 0);
+}
+
+.search-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}

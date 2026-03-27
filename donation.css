@@ -1,0 +1,164 @@
+/* =======================
+   BASE
+======================= */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* =======================
+   HEADER
+======================= */
+header {
+    background: rgb(25, 29, 6);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+/* =======================
+   CONTAINER / FORM
+======================= */
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+h2 {
+    color: rgb(25, 29, 6);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select,
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: rgb(38, 44, 10);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: rgb(38 , 44 , 18);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.success {
+    color: green;
+    margin-top: 15px;
+    display: none;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+nav {
+    background-color: rgb(38, 44, 10);
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+}
+
+nav > a {
+    display: inline-block;
+    color: #fff;
+    margin: 0 15px;
+    padding: 8px 14px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav > a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+}
+
+nav > .search-box {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =======================
+   TOP BANNER
+======================= */
+.top {
+    height: 120px;
+    padding: 15px 0;
+
+    display: flex;
+    align-items: center;
+    text-align: right;
+
+    background-color: rgb(38, 44, 10);
+    background-image: url("/assets/image/image copy.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =======================
+   COMMENTED CODE (GIỮ LẠI)
+======================= */
+/*
+.top a {
+    text-align: left;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+    color: rgb(69, 97, 150);
+}
+
+.top input {
+    margin-right: auto;
+    padding: 2px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+}
+*/
+
+
+/* =======================
+   FOOTER  
+========================*/
+.footer-container {
+    background-color: rgb(38, 44, 10);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container a {
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-container a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}

@@ -1,0 +1,290 @@
+/* =======================
+   RESET + BASE
+======================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+
+    /* 🔥 FIX FOOTER XUỐNG DƯỚI */
+    display: flex;
+    flex-direction: column;
+}
+
+/* =======================
+   HEADER
+======================= */
+.top {
+    background-image: url("/assets/image/image copy.png");
+    background-size: cover;
+    background-position: center;
+    height: 120px;
+}
+
+nav {
+    background-color: rgb(38, 44, 10);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+}
+
+nav > a {
+    color: white;
+    margin: 0 14px;
+    padding: 8px 14px;
+    text-decoration: none;
+}
+
+.search-box {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.search-box input {
+    padding: 10px;
+    height: 40px;
+    width: 260px;
+}
+
+.search-box button {
+    height: 40px;
+    width: 40px;
+    background-color: rgb(38, 44, 12);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* =======================
+   MAIN CONTENT
+======================= */
+.product-detail {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+
+    display: flex;
+    gap: 40px;
+
+    /* 🔥 cho footer đẩy xuống */
+    flex: 1;
+}
+
+/* =======================
+   LEFT
+======================= */
+.product-left {
+    width: 420px;
+}
+
+.product-card {
+    background: #fff;
+    padding: 14px;
+    border-radius: 0;
+}
+
+.product-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+/* thumbnails */
+.thumbnail-list {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.thumbnail-list img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+/* =======================
+   RIGHT INFO
+======================= */
+.product-info {
+    flex: 1;
+}
+
+.product-info h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.meta {
+    color: #666;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+/* PRICE */
+#product-price {
+    font-size: 32px;
+    color: #d90429;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* =======================
+   ACTION BUTTONS (FIX CHÍNH)
+======================= */
+.action-buttons {
+    display: flex;
+    flex-direction: column; /* 🔽 xuống hàng */
+    gap: 12px;
+    margin-top: 20px;
+}
+.action-buttons #contact-facebook a {
+    text-decoration: none;
+    color: white;
+}
+
+.btn {
+    width: 100%;           /* 🔥 đều nhau */
+    background: rgb(38, 44, 10);
+    color: white;
+    padding: 14px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* disabled (ĐÃ MUA) */
+.btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+/* =======================
+   DESCRIPTION
+======================= */
+.product-description {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.product-description h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.product-description p {
+    line-height: 1.7;
+    color: #444;
+}
+
+/* =======================
+   FOOTER
+======================= */
+.footer-container {
+    background-color: rgb(38, 44, 10);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-family: Arial, sans-serif;
+    
+    /* 🔥 footer luôn nằm dưới */
+    margin-bottom: auto;
+}
+.footer-container a {
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-container a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 900px) {
+    .product-detail {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .product-left {
+        width: 100%;
+    }
+
+    .product-card img {
+        height: 260px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav > a {
+        text-align: center;
+    }
+
+    .search-box {
+        margin-left: 0;
+        justify-content: center;
+    }
+    .search-box input {
+        max-width: 100%;
+    }
+}
+
+/* bỏ toàn bộ bo góc */
+* {
+    border-radius: 0 !important;
+}
+
+/* layout footer dính đáy */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* action buttons xuống hàng & đều */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-buttons .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* sửa product-detail cho chắc */
+.product-detail {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki</title>
+    <link rel="stylesheet" href="../css/wiki.css">
+    <!-- LOGO -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16x16.png">
+    <link rel="manifest" href="/logo/site.webmanifest">
+    
+</head>
+<body>
+    <header>
+        <!-- TOP -->
+        <div class="top">
+            <!-- <a href="">
+                <img src="/logo/ChatGPT Image 14_38_29 4 thg 1, 2026.png" alt="">
+            </a> -->
+            
+        </div>
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <nav>
+                <a href="/html/home.html">TRANG CHỦ</a> 
+                <a href="">PHỤ KIỆN</a> 
+                <a href="/html/wiki.html">KIẾN THỨC</a>
+                <a href="#contact.html">LIÊN HỆ</a>
+                <a href="/html/donation.html">QUYÊN GÓP</a>
+                <div class="search-box">
+                    <input id="searchInput" type="search" placeholder="Tìm kiếm...">
+                    <button type="button"> 🔎 </button>
+            </div>
+            
+            </nav> 
+
+        </div>
+    </header>
+
+    <main>
+        <h1>KIẾN THỨC CÂY THỦY SINH</h1>
+
+        <div id="product-list"></div>
+        <div id="product-detail"></div>
+
+        <script src="/script/wiki.js"></script>
+
+        <h1>TIN TỨC THỦY SINH</h1>
+
+        <div class="aquascape-news">
+            <a class="news-card" href="https://aquariumcare.vn/tin-tuc/3388/ca-rong-an-thach-sung-co-tot-khong.html">
+                <img src="https://aquariumcare.vn/upload/user/images/B%E1%BB%83%20c%C3%A1%20r%E1%BB%93ng%20%202(2).jpg" alt="News 1">
+                <h2>Cá Rồng Ăn Thạch Sùng Có Tốt Không?</h2>
+                <p>Giúp người mới bắt đầu lựa chọn loại thức ăn phù hợp cho cá rồng của mình.</p>
+            </a>
+            <a class="news-card" href="https://aquariumcare.vn/san-pham/1065/top-10-loai-cay-thuy-sinh-dep-nhat-to-diem-cho-be-ca-thuy-sinh.html">
+                <img src="https://aquariumcare.vn/upload/user/images/H1" alt="News 1">
+                <h2>Top 10 Loại Cây Thủy Sinh Đẹp Nhất Tô Điểm Cho Bể Cá Thuỷ Sinh...</h2>
+                <p>Giúp người mới bắt đầu lựa chọn loài cây phù hợp với bể thủy sinh của mình.</p>
+            </a>
+            <a class="news-card" href="https://cacanhtailoc.com/blogs/tin-tuc/ca-nuoi-thuy-sinh-trong-be-ca-thuy-sinh">
+                <img src="https://cdn.hstatic.net/1000100178/file/i-thuy-sinh-trong-be-ca-thuy-sinh__2__a80ea869e25441188e4f27db11d7bce2_grande.jpg" alt="News 1">
+                <h2>Cá Nuôi Thủy Sinh Trong Bể Cá Thủy Sinh</h2>
+                <p>Hướng dẫn cách nuôi cá trong bể thủy sinh để đảm bảo sức khỏe và sự phát triển tốt nhất.</p>
+            </a>
+        </div>
+        
+        <h1>KIẾN THỨC THỦY SINH</h1>
+        <div class="aquascape-news">
+            <a class="news-card" href="https://thuysinhtim.vn/kien-thuc-thuy-sinh-co-ban-cho-nguoi-moi-phan-1">
+                <img src="https://bizweb.dktcdn.net/thumb/1024x1024/100/591/449/articles/kien-thuc-thuy-sinh-co-ban-cho-nguoi-moi.jpg?v=1754881617443" alt="News 1">
+                <h2>Kiến Thức Thủy Sinh Cơ Bản Cho Người Mới</h2>
+                <p>Hướng dẫn cơ bản cho người mới bắt đầu chăm sóc bể cá thủy sinh.</p>
+            </a>
+        </div>
+        <div class="aquascape-news">
+            <a class="news-card" href="https://youtu.be/4ohvr9_fI74?si=d3DKZK24MBY9cDtN">
+                <img src="data:image/jpeg;base64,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" alt="News 1">
+                <h2>Thủy tức xuất hiện trong bể thủy sinh - Lợi hay hại ?</h2>
+                <p>Thủy sinh tím</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>© 2026 AQUAMEN. All rights reserved.</p>
+            <a href="/html/contact.html">CONTACT</a>
+            <a href="/html/about-us.html">ABOUT US</a>
+            <a href="/html/wiki.html">WIKI</a>
+            <a href="">REPORT</a>
+            <a href="">SUGGEST</a>
+            <a href="">FEEDBACK</a>
+        </div>
+    </footer>
+</body>
+</html>
